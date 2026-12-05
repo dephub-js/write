@@ -1,12 +1,10 @@
 /* eslint-disable perfectionist/sort-objects */
-import { glob } from '@dephub/glob';
-import { useCwd } from '@dephub/path';
+import { glob } from '@dephub/fs-kit';
+import { cwd } from '@dephub/path-kit';
 import { defineConfig } from 'vite';
 import dts from 'vite-plugin-dts';
 
-const entry = await glob(['src/**/*.ts', '!src/**/*.test.ts'], {
-  absolute: true,
-});
+const entry = await glob(['src/**/*.ts', '!src/**/*.test.ts']);
 
 const dtsPlugin = dts({
   entryRoot: 'src',
@@ -40,7 +38,7 @@ export default defineConfig({
   plugins: [dtsPlugin],
   resolve: {
     alias: {
-      '#': useCwd('src'),
+      '#': cwd('src'),
     },
   },
 });
